@@ -387,7 +387,9 @@ pub fn verify(site: &Path, release: &str, expect: Option<&str>) -> Result<Verifi
     }
     let seal: Seal = serde_json::from_slice(&seal_bytes)?;
     ensure!(
-        seal.schema == 1 && seal.release == release && (seal.policy == POLICY || seal.policy == POLICY_V1),
+        seal.schema == 1
+            && seal.release == release
+            && (seal.policy == POLICY || seal.policy == POLICY_V1),
         "unsupported seal or release label mismatch"
     );
     ensure!(
