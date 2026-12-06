@@ -86,7 +86,7 @@ else:
     prior = prior.rstrip() + "\n\n" + block
 headers.write_text(prior)
 
-dashboard = root.parents[3] / "forensic_dashboard"
+dashboard = Path.home() / "Projects" / "forensic_dashboard"
 if dashboard.is_dir():
     (dashboard / "Report Reader.html").write_text(html)
     for extractor in sorted((root / "extractors").glob("*.py")):
